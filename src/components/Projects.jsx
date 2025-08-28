@@ -9,12 +9,12 @@ const projects = [
     features: ["Reservas en tiempo real", "Sistema de pagos", "Panel admin", "Notificaciones"]
   },
   {
-    title: "Dashboard de Análisis de Datos",
-    description: "Dashboard interactivo para el monitoreo de indicadores de calidad en proyectos del Estado, con visualizaciones avanzadas y reportes automatizados.",
-    tech: ["Power BI", "SQL Server", "Python", "Azure"],
-    image: "📊",
-    link: "https://github.com/tu-repo",
-    demo: "https://demo-link.com",
+    title: "Automatizacion de Registro de Gastos por Telegram",
+    description: "Configuré un bot que analiza imágenes con texto (OCR) desde Telegram y registra automáticamente los montos en una hoja de cálculo de Google Sheets. ",
+    tech: ["n8n", "Chat GPT", "Javascript"],
+    image: "🤖",
+    link: "https://drive.google.com/file/d/1dfIE4hR4NJO352OH4hIfi-1WuQKasqOM/view",
+    demo: "https://youtu.be/uFn9kDlSNsA?si=NLlpsRA5F9lJg3QB",
     features: ["Visualizaciones interactivas", "Reportes automáticos", "Alertas en tiempo real", "Exportación de datos"]
   },
   {
