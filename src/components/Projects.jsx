@@ -15,7 +15,7 @@ const projects = [
     image: "🤖",
     link: "https://drive.google.com/file/d/1dfIE4hR4NJO352OH4hIfi-1WuQKasqOM/view",
     demo: "https://youtu.be/uFn9kDlSNsA?si=NLlpsRA5F9lJg3QB",
-    features: ["Visualizaciones interactivas", "Reportes automáticos", "Alertas en tiempo real", "Exportación de datos"]
+    features: ["Analisis de imagenes", "Registro automatico de movimientos", "Procesamiento con IA", "Resumenes inteligentes"]
   },
   {
     title: "E-commerce Platform",
