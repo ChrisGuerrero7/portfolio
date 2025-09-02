@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold font-mono text-blue-400">Christhofer.dev</h3>
+            <h3 className="text-2xl font-bold font-mono text-blue-400">Chris Guerrero</h3>
             <p className="text-slate-400 leading-relaxed">
               Ingeniero de Telecomunicaciones apasionado por crear soluciones digitales innovadoras 
               que transforman ideas en realidad.

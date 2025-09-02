@@ -18,13 +18,13 @@ const projects = [
     features: ["Analisis de imagenes", "Registro automatico de movimientos", "Procesamiento con IA", "Resumenes inteligentes"]
   },
   {
-    title: "E-commerce Platform",
-    description: "Plataforma de comercio electrónico completa con gestión de productos, carrito de compras, sistema de usuarios y pasarela de pagos.",
-    tech: ["React", "Node.js", "MongoDB", "Stripe", "AWS"],
-    image: "🛒",
-    link: "https://github.com/tu-repo",
-    demo: "https://demo-link.com",
-    features: ["Catálogo de productos", "Sistema de usuarios", "Pasarela de pagos", "Panel administrativo"]
+    title: "Sistema de Tickets para Factibilidades",
+    description: "Plataforma para la gestión de tickets y solicitudes de factibilidad con seguimiento en tiempo real y panel administrativo.",
+    tech: ["React", "FastAPI", "Python"],
+    image: "🎟️",
+    link: "https://github.com/ChrisGuerrero7/TicketSystem.git",
+    demo: "https://ticketsystem.demo.com",
+    features: ["Gestión de tickets", "Seguimiento en tiempo real", "Panel administrativo", "Notificaciones"]
   }
 ]
 
