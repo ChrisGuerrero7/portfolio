@@ -1,4 +1,11 @@
+import { useState } from "react";
+
 export default function Contact() {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [msg, setMsg] = useState("");
+
+  const WORKER_URL = "https://misty-lake-3c17.chrisguerrero-js.workers.dev"; // ← TU URL REAL
+
   const contactMethods = [
     {
       name: 'Email',
@@ -31,6 +38,39 @@ export default function Contact() {
       )
     }
   ]
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setStatus("sending");
+    setMsg("");
+
+    const form = new FormData(e.currentTarget);
+
+    const payload = {
+      name: form.get("name")?.toString().trim(),
+      email: form.get("email")?.toString().trim(),
+      subject: form.get("subject")?.toString().trim(),
+      message: form.get("message")?.toString().trim(),
+      website: form.get("website")?.toString().trim(), // honeypot
+    };
+
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error(await res.text());
+
+      setStatus("sent");
+      setMsg("¡Listo! Tu mensaje fue enviado. Te responderé pronto.");
+      e.currentTarget.reset();
+    } catch {
+      setStatus("error");
+      setMsg("No se pudo enviar el mensaje. Intenta nuevamente.");
+    }
+  }
 
   return (
     <section id="contact" className="py-20 bg-slate-900">
@@ -95,7 +135,15 @@ export default function Contact() {
           <div className="bg-slate-800/50 backdrop-blur-sm rounded-xl p-8 border border-slate-600/50">
             <h3 className="text-2xl font-bold text-slate-100 mb-6">Envíame un mensaje</h3>
             
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
+              {/* Honeypot field */}
+              <input
+                type="text"
+                name="website"
+                tabIndex="-1"
+                autoComplete="off"
+                className="hidden"
+              />
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">
@@ -152,12 +200,18 @@ export default function Contact() {
               <button
                 type="submit"
                 className="w-full btn-primary group"
+                disabled={status === "sending"}
               >
-                Enviar Mensaje
+                {status === "sending" ? "Enviando..." : "Enviar Mensaje"}
                 <svg className="inline-block ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                 </svg>
               </button>
+              {msg && (
+                <p className={`text-sm ${status === "error" ? "text-red-400" : "text-green-400"}`}>
+                  {msg}
+                </p>
+              )}
             </form>
           </div>
         </div>
